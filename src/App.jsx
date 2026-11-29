@@ -5,8 +5,8 @@ import Home from "./pages/Home/Home.jsx";
 import Details from "./pages/Details/Details.jsx";
 import Cart from "./pages/Cart/Cart.jsx";
 import Checkout from "./pages/Checkout/Checkout.jsx";
-import NewProduct from "./pages/NewProduct/NewProduct.jsx";
 import Products from "./pages/Products/Products";
+import ProductManagement from "./components/management/ProductManagement/ProductManagement.jsx";
 
 function App() {
   return (
@@ -14,8 +14,8 @@ function App() {
       <Routes>
         <Route element={<Layout />}>
           <Route path="/" element={<Home />} />
-          <Route path="/newproduct" element={<NewProduct />} />
           <Route path="/products" element={<Products />} />
+          <Route path="/management" element={<ProductManagement />} />
           <Route path="/details/:id" element={<Details />} />
           <Route path="/cart" element={<Cart />} />
           <Route path="/checkout" element={<Checkout />} />

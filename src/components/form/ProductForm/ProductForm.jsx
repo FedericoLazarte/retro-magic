@@ -8,18 +8,32 @@ function ProductForm({
   onChangeImage,
   status,
   isFormValid,
+  isEditing,
   error,
 }) {
   const isSubmitting = status === "submitting";
 
   if (status === "success") {
     return (
-      <p className={styles.success}>¡Se envío el formulario correctamente!</p>
+      <p className={styles.success}>¡Se envió el formulario correctamente!</p>
     );
   }
 
   return (
-    <form action="" className={styles.contactForm} onSubmit={onSubmit}>
+    <form className={styles.contactForm} onSubmit={onSubmit}>
+      <div className={styles.formGroup}>
+        <label htmlFor="id">ID:</label>
+        <input
+          type="text"
+          id="id"
+          name="id"
+          value={dataForm.id}
+          placeholder="Ingrese el ID del producto. Ej: carta-001"
+          onChange={onChangeData}
+          disabled={isSubmitting || isEditing}
+          required
+        />
+      </div>
       <div className={styles.formGroup}>
         <label htmlFor="name">Nombre:</label>
         <input
@@ -28,7 +42,7 @@ function ProductForm({
           name="name"
           value={dataForm.name}
           required
-          placeholder="Ingrese su nombre..."
+          placeholder="Ingrese el nombre..."
           onChange={onChangeData}
           disabled={isSubmitting}
         />
@@ -120,12 +134,12 @@ function ProductForm({
           placeholder="Ingrese una imagen de la carta"
           onChange={onChangeImage}
           disabled={isSubmitting}
-          required
+          required={!isEditing}
         />
       </div>
       {error && <p className={styles.error}>Error: {error}</p>}
       <Button disabled={!isFormValid || isSubmitting} type="submit">
-        Enviar
+        {isEditing ? "Actualizar producto" : "Enviar"}
       </Button>
     </form>
   );

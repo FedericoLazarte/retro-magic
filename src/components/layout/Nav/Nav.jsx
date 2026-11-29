@@ -26,13 +26,13 @@ function Nav() {
           </NavLink>
         </li>
         <li>
-          <NavLink to="/newproduct" className={getClassName}>
-            Nuevo producto
+          <NavLink to="/products" className={getClassName}>
+            Productos
           </NavLink>
         </li>
         <li>
-          <NavLink to="/products" className={getClassName}>
-            Productos
+          <NavLink to="/management" className={getClassName}>
+            Gestión
           </NavLink>
         </li>
         <li>
