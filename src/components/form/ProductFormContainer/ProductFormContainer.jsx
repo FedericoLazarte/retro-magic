@@ -1,8 +1,13 @@
 import { useEffect, useState } from "react";
 import ContactForm from "../ProductForm/ProductForm.jsx";
+import {
+  createProduct,
+  updateProduct,
+} from "../../../services/productService.js";
 
-function ProductFormContainer() {
-  const [dataForm, setDataForm] = useState({
+function ProductFormContainer({ initialData, onSuccess, onStatusChange }) {
+  const emptyForm = {
+    id: "",
     name: "",
     description: "",
     type: "",
@@ -10,18 +15,38 @@ function ProductFormContainer() {
     element: "",
     rank: "",
     price: "",
-  });
+  };
+
+  const [dataForm, setDataForm] = useState(emptyForm);
   const [status, setStatus] = useState("typing");
   const [imageFile, setImageFile] = useState(null);
   const [error, setError] = useState(null);
 
-  const isSuccess = status === "success";
+  const isEditing = Boolean(initialData);
 
   useEffect(() => {
-    if (isSuccess) {
-      window.scrollTo({ top: 0, behavior: "smooth" });
+    if (initialData) {
+      setDataForm({
+        id: initialData.id ?? "",
+        name: initialData.name ?? "",
+        description: initialData.description ?? "",
+        type: initialData.type ?? "",
+        stock: initialData.stock ?? "",
+        element: initialData.element ?? "",
+        rank: initialData.rank ?? "",
+        price: initialData.price ?? "",
+      });
+    } else {
+      setDataForm(emptyForm);
     }
-  }, [isSuccess]);
+    setImageFile(null);
+    setStatus("typing");
+    setError(null);
+  }, [initialData]);
+
+  useEffect(() => {
+    onStatusChange?.(status);
+  }, [status, onStatusChange]);
 
   const textFields = ["name", "description", "type", "element"];
   const numberFields = ["stock", "rank", "price"];
@@ -32,10 +57,7 @@ function ProductFormContainer() {
 
   const handleChangeData = (e) => {
     const { name, value } = e.target;
-    setDataForm((prev) => ({
-      ...prev,
-      [name]: value,
-    }));
+    setDataForm((prev) => ({ ...prev, [name]: value }));
   };
 
   const handleChangeImage = (e) => {
@@ -44,48 +66,45 @@ function ProductFormContainer() {
 
   const handleSubmitForm = async (e) => {
     e.preventDefault();
-
     setError(null);
 
-    if (!imageFile) {
+    if (!imageFile && !isEditing) {
       alert("Por favor, selecciona una imagen para el producto");
       return;
     }
     setStatus("submitting");
 
-    const apiKey = import.meta.env.VITE_API_KEY;
-    const formData = new FormData();
-    formData.append("image", imageFile);
-
     try {
-      console.log("Subiendo imagen a Imgbb...");
-      const response = await fetch(
-        `https://api.imgbb.com/1/upload?key=${apiKey}`,
-        {
-          method: "POST",
-          body: formData,
-        },
-      );
+      let urlImg = initialData?.urlImg ?? null;
 
-      const dataImgbb = await response.json();
+      if (imageFile) {
+        const apiKey = import.meta.env.VITE_API_KEY;
+        const formData = new FormData();
+        formData.append("image", imageFile);
 
-      if (dataImgbb.success) {
-        console.log("Imagen subida con éxito. URL:", dataImgbb.data.url);
-
-        const newProduct = {
-          ...dataForm,
-          urlImg: dataImgbb.data.url,
-        };
-
-        console.log(
-          "Enviando los siguientes datos completos a la API:",
-          newProduct,
+        const response = await fetch(
+          `https://api.imgbb.com/1/upload?key=${apiKey}`,
+          { method: "POST", body: formData },
         );
+        const dataImgbb = await response.json();
 
-        setStatus("success");
-      } else {
-        throw new Error("La subida de la imagen a Imgbb falló.");
+        if (!dataImgbb.success) {
+          throw new Error("La subida de la imagen a Imgbb falló.");
+        }
+        urlImg = dataImgbb.data.url;
       }
+
+      const newProduct = { ...dataForm, urlImg };
+
+      if (isEditing) {
+        await updateProduct(initialData.id, newProduct);
+      } else {
+        const created = await createProduct(newProduct);
+        if (!created) throw new Error("Ya existe un producto con ese ID.");
+      }
+
+      setStatus("success");
+      onSuccess?.();
     } catch (err) {
       setError(err.message);
       setStatus("typing");
@@ -100,6 +119,7 @@ function ProductFormContainer() {
       onChangeImage={handleChangeImage}
       status={status}
       isFormValid={isFormValid}
+      isEditing={isEditing}
       error={error}
     />
   );

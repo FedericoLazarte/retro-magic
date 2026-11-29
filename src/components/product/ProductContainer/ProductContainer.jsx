@@ -1,8 +1,7 @@
 import { useEffect, useState } from "react";
 import { useCart } from "../../../context/CartContext";
 import ProductList from "../ProductList/ProductList.jsx";
-import { collection, getDocs } from "firebase/firestore";
-import { db } from "../../../firestore/config";
+import { readProducts } from "../../../services/productService.js";
 
 function CardContainer() {
   const [cards, setCards] = useState([]);
@@ -14,15 +13,9 @@ function CardContainer() {
   const { addToCart } = useCart();
 
   useEffect(() => {
-    const cardsDB = collection(db, "cards");
-
-    getDocs(cardsDB)
-      .then((res) => {
-        setCards(
-          res.docs.map((d) => {
-            return { ...d.data(), id: d.id };
-          }),
-        );
+    readProducts()
+      .then((data) => {
+        setCards(data);
       })
       .catch((err) => setError(err.message))
       .finally(() => {
