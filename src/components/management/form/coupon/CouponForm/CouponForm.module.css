@@ -1,0 +1,39 @@
+.form {
+  width: 100%;
+}
+
+.formGroup {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 1.5rem;
+}
+
+.formGroup label {
+  margin-bottom: 0.5rem;
+  color: var(--main-color);
+}
+
+.formGroup input {
+  background-color: #222222;
+  border: 2px solid var(--border-color);
+  color: var(--main-color);
+  padding: 1rem;
+  border-radius: 0.5rem;
+  font-family: inherit;
+  font-size: 1.6rem;
+}
+
+.formGroup input:focus {
+  outline: none;
+  border-color: var(--border-color);
+}
+
+.success {
+  text-align: center;
+  color: #a6da95;
+}
+
+.error {
+  color: #ed8796;
+  margin-bottom: 2rem;
+}
