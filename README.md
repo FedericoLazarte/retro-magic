@@ -1,6 +1,6 @@
 # Retro Magic
 
-Tienda de cartas coleccionables de *Arcane Duel Masters*, hecha con React + Vite y Firebase.
+Tienda de cartas coleccionables de _Arcane Duel Masters_, hecha con React + Vite y Firebase.
 
 ## Cómo correr el proyecto en local
 

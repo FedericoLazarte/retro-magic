@@ -77,8 +77,7 @@ function CouponManagement() {
     <>
       <div style={{ marginTop: "2rem" }}>
         <Button type="button" onClick={handleBack}>
-          {" "}
-          &lt;{" "}
+          ← Volver al panel
         </Button>
       </div>
       <h1>Gestión de cupones</h1>
