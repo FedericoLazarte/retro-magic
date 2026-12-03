@@ -35,6 +35,9 @@ function ProductList({ cards, onEdit, onDelete }) {
                 <strong>Precio:</strong> $
                 {Number(c.price).toLocaleString("es-AR")}
               </span>
+              <span>
+                <strong>Oferta:</strong> {c.discount ? "Sí" : "No"}
+              </span>
             </div>
           </div>
           <div className={styles.btnContainer}>

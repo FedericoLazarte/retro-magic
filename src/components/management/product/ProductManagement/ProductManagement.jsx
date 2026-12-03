@@ -6,6 +6,7 @@ import {
 import ProductList from "../ProductList/ProductList";
 import ProductFormContainer from "../../form/product/ProductFormContainer/ProductFormContainer";
 import Button from "../../../ui/Button/Button";
+import { useNavigate } from "react-router-dom";
 
 function ProductManagement() {
   const [cards, setCards] = useState([]);
@@ -14,6 +15,8 @@ function ProductManagement() {
   const [showForm, setShowForm] = useState(false);
   const [editing, setEditing] = useState(null);
   const [formStatus, setFormStatus] = useState("typing");
+
+  const navigate = useNavigate();
 
   const loadProducts = async () => {
     setLoading(true);
@@ -75,11 +78,18 @@ function ProductManagement() {
     }
   };
 
+  const handleBack = () => {
+    navigate("/management");
+  };
+
   if (loading) return <p>Cargando productos...</p>;
   if (error) return <p>Error: {error}</p>;
 
   return (
     <>
+      <div style={{ marginTop: "2rem" }}>
+        <Button onClick={handleBack}>← Volver al panel</Button>
+      </div>
       <h1>Gestión de productos</h1>
 
       {!showForm && <Button onClick={handleAdd}>+ Agregar producto</Button>}
@@ -93,7 +103,9 @@ function ProductManagement() {
             onStatusChange={setFormStatus}
           />
           {formStatus !== "success" && (
-            <Button onClick={handleClose}>Cancelar</Button>
+            <div style={{ marginTop: "1rem" }}>
+              <Button onClick={handleClose}>Cancelar</Button>
+            </div>
           )}
         </>
       )}

@@ -1,0 +1,44 @@
+.panel {
+  padding: 2rem;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2rem;
+  margin-top: 3rem;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  align-items: center;
+  background: var(--secondary-background);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 2rem;
+  transition: border-color 0.15s ease;
+}
+
+.card:hover {
+  border-color: var(--btn-color);
+}
+
+.card h2 {
+  margin: 0;
+  text-align: left;
+}
+
+.card p {
+  font-size: 1.3rem;
+  color: var(--secondary-color);
+}
+
+@media (max-width: 700px) {
+  .cards {
+    grid-template-columns: 1fr;
+  }
+}

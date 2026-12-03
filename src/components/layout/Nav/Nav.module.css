@@ -39,6 +39,85 @@
   font-size: 1rem;
 }
 
+.userMenu {
+  position: relative;
+}
+
+.userMenu button.link {
+  font-family: var(--main-font);
+  font-weight: bold;
+  cursor: pointer;
+  border: none;
+  background-color: transparent;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.dropdown {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  list-style: none;
+  background: var(--secondary-background);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  min-width: 200px;
+  z-index: 10;
+  overflow: hidden;
+}
+
+.dropdownEmail {
+  font-size: 1.3rem;
+  padding: 1rem 1.4rem;
+  color: var(--secondary-color);
+  border-bottom: 1px solid var(--border-color);
+  word-break: break-all;
+}
+
+.dropdownItem {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  width: 100%;
+  text-align: left;
+  font-family: var(--main-font);
+  font-size: 1.4rem;
+  padding: 1rem 1.4rem;
+  background: transparent;
+  color: #e05252;
+  border: none;
+  cursor: pointer;
+  transition:
+    background 0.15s ease,
+    color 0.15s ease;
+}
+
+.dropdownItem:hover {
+  background: #e05252;
+  color: var(--main-color);
+}
+
+.link svg {
+  vertical-align: middle;
+}
+
+.loggedOut svg {
+  color: #e05252;
+}
+
+.loggedOut:hover svg {
+  color: #f37c7c;
+}
+
+.loggedIn svg {
+  color: #4caf50;
+}
+
+.loggedIn:hover svg {
+  color: #6ed872;
+}
+
 @media (max-width: 700px) {
   .list {
     flex-direction: column;
@@ -47,5 +126,11 @@
 
   .link {
     padding: 1rem;
+  }
+
+  .dropdown {
+    right: auto;
+    left: 50%;
+    transform: translateX(-50%);
   }
 }

@@ -126,6 +126,20 @@ function ProductForm({
         />
       </div>
       <div className={styles.formGroup}>
+        <label htmlFor="discount" className={styles.checkboxLabel}>
+          <input
+            type="checkbox"
+            id="discount"
+            name="discount"
+            checked={dataForm.discount}
+            onChange={onChangeData}
+            disabled={isSubmitting}
+            className={styles.checkbox}
+          />
+          <span>¿En oferta?</span>
+        </label>
+      </div>
+      <div className={styles.formGroup}>
         <label htmlFor="urlImg">Carta:</label>
         <input
           type="file"
@@ -139,7 +153,7 @@ function ProductForm({
       </div>
       {error && <p className={styles.error}>Error: {error}</p>}
       <Button disabled={!isFormValid || isSubmitting} type="submit">
-        {isEditing ? "Actualizar producto" : "Enviar"}
+        {isEditing ? "Actualizar" : "Enviar"}
       </Button>
     </form>
   );
