@@ -1,5 +1,5 @@
 import styles from "./ProductList.module.css";
-import Button from "../../ui/Button/Button";
+import Button from "../../../ui/Button/Button";
 
 function ProductList({ cards, onEdit, onDelete }) {
   if (cards.length === 0) {

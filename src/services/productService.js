@@ -11,6 +11,12 @@ import { db } from "../firestore/config";
 
 const productRef = collection(db, "cards");
 
+export const readProduct = async (id) => {
+  const docRef = doc(db, "cards", id);
+  const res = await getDoc(docRef);
+  return res.exists() ? { ...res.data(), id: res.id } : null;
+};
+
 export const readProducts = async () => {
   const res = await getDocs(productRef);
   return res.docs.map((d) => ({ ...d.data(), id: d.id }));

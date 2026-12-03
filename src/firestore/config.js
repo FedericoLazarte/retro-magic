@@ -8,7 +8,7 @@ const firebaseConfig = {
   storageBucket: "retro-card-7c366.firebasestorage.app",
   messagingSenderId: "569057045815",
   appId: "1:569057045815:web:1893b7ff2ff300259cbeb2",
-  measurementId: "G-DRF3MK9650"
+  measurementId: "G-DRF3MK9650",
 };
 
 // Initialize Firebase

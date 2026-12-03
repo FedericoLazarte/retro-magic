@@ -1,9 +1,9 @@
 import { useEffect, useState } from "react";
-import ContactForm from "../ProductForm/ProductForm.jsx";
+import ProductForm from "../ProductForm/ProductForm.jsx";
 import {
   createProduct,
   updateProduct,
-} from "../../../services/productService.js";
+} from "../../../../../services/productService.js";
 
 function ProductFormContainer({ initialData, onSuccess, onStatusChange }) {
   const emptyForm = {
@@ -112,7 +112,7 @@ function ProductFormContainer({ initialData, onSuccess, onStatusChange }) {
   };
 
   return (
-    <ContactForm
+    <ProductForm
       dataForm={dataForm}
       onSubmit={handleSubmitForm}
       onChangeData={handleChangeData}

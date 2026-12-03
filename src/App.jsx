@@ -6,7 +6,7 @@ import Details from "./pages/Details/Details.jsx";
 import Cart from "./pages/Cart/Cart.jsx";
 import Checkout from "./pages/Checkout/Checkout.jsx";
 import Products from "./pages/Products/Products";
-import ProductManagement from "./components/management/ProductManagement/ProductManagement.jsx";
+import ProductManagement from "./components/management/product/ProductManagement/ProductManagement.jsx";
 
 function App() {
   return (

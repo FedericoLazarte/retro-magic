@@ -2,10 +2,10 @@ import { useEffect, useState } from "react";
 import {
   readProducts,
   deleteProduct,
-} from "../../../services/productService.js";
+} from "../../../../services/productService.js";
 import ProductList from "../ProductList/ProductList";
-import ProductFormContainer from "../../form/ProductFormContainer/ProductFormContainer";
-import Button from "../../ui/Button/Button";
+import ProductFormContainer from "../../form/product/ProductFormContainer/ProductFormContainer";
+import Button from "../../../ui/Button/Button";
 
 function ProductManagement() {
   const [cards, setCards] = useState([]);

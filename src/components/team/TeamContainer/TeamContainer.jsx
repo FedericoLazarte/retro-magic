@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import TeamList from "../TeamList/TeamList";
 import { collection, getDocs } from "firebase/firestore";
 import { db } from "../../../firestore/config";
+import { readEmployees } from "../../../services/teamService";
 
 function TeamContainer({ title }) {
   const [employees, setEmployees] = useState([]);
@@ -9,16 +10,8 @@ function TeamContainer({ title }) {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    const employeesDB = collection(db, "employees");
-
-    getDocs(employeesDB)
-      .then((res) => {
-        setEmployees(
-          res.docs.map((d) => {
-            return { ...d.data(), id: d.id };
-          }),
-        );
-      })
+    readEmployees()
+      .then((data) => setEmployees(data))
       .catch((err) => setError(err.message))
       .finally(() => setLoading(false));
   }, []);

@@ -3,6 +3,7 @@ import { useParams } from "react-router-dom";
 import ProductDetails from "../ProductDetails/ProductDetails";
 import { doc, getDoc } from "firebase/firestore";
 import { db } from "../../../firestore/config";
+import { readProduct } from "../../../services/productService";
 
 function ProductDetailsContainer() {
   const { id } = useParams();
@@ -11,20 +12,21 @@ function ProductDetailsContainer() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    if (id) {
-      const docRef = doc(db, "cards", id);
-
-      getDoc(docRef)
-        .then((res) => {
-          if (res.exists()) {
-            setCard({ ...res.data(), id: res.id });
-          } else {
-            console.log("No se encontró el producto.");
-          }
-        })
-        .catch((err) => setError(err.message))
-        .finally(() => setLoading(false));
+    if (!id) {
+      setLoading(false);
+      return;
     }
+
+    readProduct(id)
+      .then((data) => {
+        if (data) {
+          setCard(data);
+        } else {
+          console.log("No se encontró el producto.");
+        }
+      })
+      .catch((err) => setError(err.message))
+      .finally(() => setLoading(false));
   }, [id]);
 
   if (loading) {
