@@ -36,6 +36,11 @@ function Nav() {
           </NavLink>
         </li>
         <li>
+          <NavLink to="/management-coupons" className={getClassName}>
+            Gestión Cupones
+          </NavLink>
+        </li>
+        <li>
           <NavLink to="/cart" className={getClassName}>
             <FaShoppingCart />{" "}
             {totalCards > 0 && (
