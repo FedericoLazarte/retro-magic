@@ -15,6 +15,7 @@ function ProductFormContainer({ initialData, onSuccess, onStatusChange }) {
     element: "",
     rank: "",
     price: "",
+    discount: false,
   };
 
   const [dataForm, setDataForm] = useState(emptyForm);
@@ -35,6 +36,7 @@ function ProductFormContainer({ initialData, onSuccess, onStatusChange }) {
         element: initialData.element ?? "",
         rank: initialData.rank ?? "",
         price: initialData.price ?? "",
+        discount: initialData.discount ?? false,
       });
     } else {
       setDataForm(emptyForm);
@@ -56,8 +58,11 @@ function ProductFormContainer({ initialData, onSuccess, onStatusChange }) {
     numberFields.every((f) => Number(dataForm[f]) > 0);
 
   const handleChangeData = (e) => {
-    const { name, value } = e.target;
-    setDataForm((prev) => ({ ...prev, [name]: value }));
+    const { name, value, type, checked } = e.target;
+    setDataForm((prev) => ({
+      ...prev,
+      [name]: type === "checkbox" ? checked : value,
+    }));
   };
 
   const handleChangeImage = (e) => {

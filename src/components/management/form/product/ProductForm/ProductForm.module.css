@@ -1,4 +1,4 @@
-.contactForm {
+.form {
   width: 100%;
 }
 
@@ -32,6 +32,57 @@
 .formGroup textarea:focus {
   outline: none;
   border-color: var(--border-color);
+}
+
+.formGroup label.checkboxLabel {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  cursor: pointer;
+  user-select: none;
+}
+
+.formGroup input.checkbox {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 2.4rem;
+  height: 2.4rem;
+  padding: 0;
+  border: 2px solid var(--border-color);
+  border-radius: 6px;
+  background-color: #222222;
+  cursor: pointer;
+  position: relative;
+  flex-shrink: 0;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.formGroup input.checkbox:hover {
+  border-color: var(--btn-color);
+}
+
+.formGroup input.checkbox:checked {
+  background-color: var(--btn-color);
+  border-color: var(--btn-color);
+}
+
+.formGroup input.checkbox:checked::after {
+  content: "✓";
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--main-background);
+  font-size: 1.6rem;
+  font-weight: bold;
+}
+
+.formGroup input.checkbox:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
 }
 
 .success {

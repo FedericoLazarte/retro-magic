@@ -6,6 +6,8 @@ import {
   setDoc,
   updateDoc,
   deleteDoc,
+  query,
+  where,
 } from "firebase/firestore";
 import { db } from "../firestore/config";
 
@@ -19,6 +21,12 @@ export const readProduct = async (id) => {
 
 export const readProducts = async () => {
   const res = await getDocs(productRef);
+  return res.docs.map((d) => ({ ...d.data(), id: d.id }));
+};
+
+export const readDiscountedProducts = async () => {
+  const q = query(productRef, where("discount", "==", true));
+  const res = await getDocs(q);
   return res.docs.map((d) => ({ ...d.data(), id: d.id }));
 };
 

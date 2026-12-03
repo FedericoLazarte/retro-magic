@@ -1,61 +1,25 @@
 import { useRef, useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import styles from "./Home.module.css";
-import { collection, getDocs } from "firebase/firestore";
-import { db } from "../../firestore/config";
+import { readDiscountedProducts } from "../../services/productService";
 
 function Home() {
-  const trackRef = useRef(null);
-  const [images, setImages] = useState([]);
+  const offersTrackRef = useRef(null);
+  const [offers, setOffers] = useState([]);
 
   useEffect(() => {
-    const imagesDB = collection(db, "images");
-
-    getDocs(imagesDB)
-      .then((res) => {
-        setImages(
-          res.docs.map((d) => {
-            return { ...d.data(), id: d.id };
-          }),
-        );
-      })
+    readDiscountedProducts()
+      .then(setOffers)
       .catch((error) => console.error(error.message));
   }, []);
 
-  const scroll = (dir) => {
-    const track = trackRef.current;
+  const scroll = (track, dir) => {
     if (!track) return;
     track.scrollBy({ left: dir * track.clientWidth, behavior: "smooth" });
   };
 
   return (
     <>
-      {images.length > 0 ? (
-        <section className={styles.carousel}>
-          <button
-            className={styles.arrowLeft}
-            onClick={() => scroll(-1)}
-            aria-label="Anterior"
-          >
-            ‹
-          </button>
-          <div className={styles.track} ref={trackRef}>
-            {images.map((i) => (
-              <div className={styles.item} key={i.id}>
-                <img src={i.url} alt={`Foto de carta`} />
-              </div>
-            ))}
-          </div>
-          <button
-            className={styles.arrowRight}
-            onClick={() => scroll(1)}
-            aria-label="Siguiente"
-          >
-            ›
-          </button>
-        </section>
-      ) : null}
-
       <h1>Bienvenido a la tienda de Retro Magic</h1>
       <p className={styles.presentation}>
         <b lang="en">Retro Magic</b> es una tienda especializada en cartas
@@ -72,6 +36,46 @@ function Home() {
         <b lang="en">Retro Magic</b>, no solo vendemos cartas: compartimos una
         cultura, una estética y una forma de vivir el juego.
       </p>
+
+      {offers.length > 0 ? (
+        <section className={styles.offers}>
+          <h2>Ofertas</h2>
+          <div className={styles.carousel}>
+            <button
+              className={styles.arrowLeft}
+              onClick={() => scroll(offersTrackRef.current, -1)}
+              aria-label="Anterior"
+            >
+              ‹
+            </button>
+            <div className={styles.track} ref={offersTrackRef}>
+              {offers.map((o) => (
+                <Link
+                  to={`/details/${o.id}`}
+                  className={styles.item}
+                  key={o.id}
+                >
+                  <img src={o.urlImg} alt={`Foto de ${o.name}`} />
+                  <div className={styles.offerInfo}>
+                    <h3>{o.name}</h3>
+                    <p className={styles.offerPrice}>
+                      ${Number(o.price).toLocaleString("es-AR")}
+                    </p>
+                  </div>
+                  <span className={styles.offerBadge}>Oferta</span>
+                </Link>
+              ))}
+            </div>
+            <button
+              className={styles.arrowRight}
+              onClick={() => scroll(offersTrackRef.current, 1)}
+              aria-label="Siguiente"
+            >
+              ›
+            </button>
+          </div>
+        </section>
+      ) : null}
 
       <section className={styles.features}>
         <h2>¿Por qué elegirnos?</h2>

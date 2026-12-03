@@ -6,6 +6,7 @@ import {
 import CouponList from "../CouponList/CouponList";
 import CouponFormContainer from "../../form/coupon/CouponFormContainer/CouponFormContainer";
 import Button from "../../../ui/Button/Button";
+import { useNavigate } from "react-router-dom";
 
 function CouponManagement() {
   const [coupons, setCoupons] = useState([]);
@@ -13,6 +14,7 @@ function CouponManagement() {
   const [error, setError] = useState(null);
   const [showForm, setShowForm] = useState(false);
   const [formStatus, setFormStatus] = useState("typing");
+  const navigate = useNavigate();
 
   const loadCoupons = async () => {
     setLoading(true);
@@ -64,11 +66,21 @@ function CouponManagement() {
     }
   };
 
+  const handleBack = () => {
+    navigate("/management");
+  };
+
   if (loading) return <p>Cargando cupones...</p>;
   if (error) return <p>Error: {error}</p>;
 
   return (
     <>
+      <div style={{ marginTop: "2rem" }}>
+        <Button type="button" onClick={handleBack}>
+          {" "}
+          &lt;{" "}
+        </Button>
+      </div>
       <h1>Gestión de cupones</h1>
 
       {!showForm && <Button onClick={handleAdd}>+ Agregar cupón</Button>}
